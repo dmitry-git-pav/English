@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>English 5 — задания</title>
 <style>
   :root{
@@ -10,124 +10,121 @@
     --blue:#4f7cff; --blue-d:#3b63d8; --green:#2fbf71; --red:#e05252;
     --yellow:#ffc93c; --border:#dfe6f5; --purple:#8b5cf6;
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
   body{
     font-family:'Segoe UI', system-ui, sans-serif; background:var(--bg);
     color:var(--ink); min-height:100vh; display:flex; flex-direction:column;
     align-items:center; padding:16px; overflow-x:hidden;
+    -webkit-user-select:none; user-select:none;
   }
   header{width:100%; max-width:960px; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;}
   .logo{font-size:22px; font-weight:800; display:flex; align-items:center; gap:8px;}
   .logo .flag{font-size:26px;}
   .logo span{color:var(--blue);}
-  main{width:100%; max-width:960px;}
+  main{width:100%; max-width:960px; flex:1; overflow-y:auto; padding-bottom:40px;}
   .card{
     background:var(--card); border:1px solid var(--border); border-radius:18px;
     padding:22px; box-shadow:0 6px 18px rgba(60,80,140,.07); margin-bottom:16px;
-    animation:fadeIn .35s ease;
   }
-  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:translateY(0);}}
-  h1{font-size:26px; margin-bottom:6px; display:flex; align-items:center; gap:10px;}
-  h2{font-size:20px; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  h1{font-size:26px; margin-bottom:6px;}
+  h2{font-size:20px; margin-bottom:10px;}
   .sub{color:var(--muted); font-size:14px; margin-bottom:16px;}
   .topic-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px;}
   .topic{
     background:linear-gradient(135deg,#eef3ff,#fff); border:2px solid var(--border);
     border-radius:16px; padding:18px; cursor:pointer; transition:.2s;
-    position:relative; overflow:hidden;
   }
-  .topic:hover{border-color:var(--blue); transform:translateY(-3px) scale(1.02); box-shadow:0 8px 20px rgba(79,124,255,.15);}
-  .topic .ico{font-size:38px; line-height:1;}
+  .topic:hover{border-color:var(--blue); transform:translateY(-3px);}
+  .topic .ico{font-size:38px;}
   .topic b{display:block; margin:8px 0 4px; font-size:16px;}
   .topic small{color:var(--muted);}
   .ex-list{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
   .ex-item{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     border:1px solid var(--border); border-radius:12px; padding:12px 14px;
-    cursor:pointer; background:#fbfcff; transition:.15s;
+    cursor:pointer; background:#fbfcff;
   }
   .ex-item:hover{border-color:var(--blue); background:#f2f6ff;}
-  .ex-item .go{color:var(--blue); font-weight:700; white-space:nowrap;}
+  .ex-item .go{color:var(--blue); font-weight:700;}
   .badge{font-size:12px; background:#eaf0ff; color:var(--blue-d); border-radius:20px; padding:2px 10px;}
   .progress-wrap{display:flex; align-items:center; gap:10px; margin:10px 0 16px;}
   .progress{flex:1; height:12px; background:#e8edf9; border-radius:20px; overflow:hidden;}
-  .progress > div{height:100%; width:0; background:linear-gradient(90deg,var(--blue),var(--green)); border-radius:20px; transition:width .4s ease;}
-  .score{font-weight:800; color:var(--blue-d); min-width:70px; text-align:right;}
+  .progress > div{height:100%; width:0; background:linear-gradient(90deg,var(--blue),var(--green)); border-radius:20px; transition:width .4s;}
+  .score{font-weight:800; color:var(--blue-d);}
   .sentence{
     font-size:22px; line-height:1.7; margin:14px 0; background:#f7f9ff;
     border-radius:12px; padding:16px; display:flex; align-items:center; gap:14px;
   }
-  .sentence .pic{font-size:46px; flex-shrink:0;}
-  .sentence .text{flex:1;}
+  .sentence .pic{font-size:46px;}
   .blank{display:inline-block; min-width:90px; border-bottom:3px dashed var(--blue); color:var(--blue); font-weight:800; text-align:center; transition:.2s;}
   .blank.filled{border-bottom-style:solid;}
   .blank.ok{color:var(--green); border-color:var(--green);}
-  .blank.bad{color:var(--red); border-color:var(--red); animation:shake .35s;}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .blank.bad{color:var(--red); border-color:var(--red);}
   .options{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;}
   .opt{
     border:2px solid var(--border); background:#fff; border-radius:12px;
-    padding:10px 18px; font-size:17px; cursor:pointer; transition:.15s;
-    display:flex; align-items:center; gap:8px;
+    padding:14px 20px; font-size:17px; cursor:pointer; display:flex; align-items:center; gap:8px;
   }
-  .opt:hover{border-color:var(--blue); transform:translateY(-2px);}
+  .opt:hover{border-color:var(--blue);}
   .opt .num{
     display:inline-flex; align-items:center; justify-content:center;
-    width:24px; height:24px; border-radius:50%; background:var(--blue); color:#fff;
-    font-size:13px; font-weight:700; flex-shrink:0;
+    width:28px; height:28px; border-radius:50%; background:var(--blue); color:#fff;
+    font-size:14px; font-weight:700;
   }
   .opt.ok{border-color:var(--green); background:#e9fbef; color:#157a43;}
   .opt.ok .num{background:var(--green);}
-  .opt.bad{border-color:var(--red); background:#fdecec; color:#a12b2b; animation:shake .35s;}
+  .opt.bad{border-color:var(--red); background:#fdecec; color:#a12b2b;}
   .opt.bad .num{background:var(--red);}
-  .btn{border:none; border-radius:10px; padding:10px 18px; font-size:15px; font-weight:700; cursor:pointer; background:var(--green); color:#fff; transition:.15s;}
-  .btn:hover{transform:translateY(-1px); box-shadow:0 4px 10px rgba(0,0,0,.1);}
+  .btn{border:none; border-radius:10px; padding:14px 22px; font-size:15px; font-weight:700; cursor:pointer; background:var(--green); color:#fff; min-height:48px;}
   .btn.gray{background:#8a97b5;}
   .btn.blue{background:var(--blue);}
-  .hint{font-size:13px; color:var(--muted); margin-top:8px;}
-  .ws-layout{display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start;}
-  .ws-grid-wrap{position:relative; user-select:none;}
-  table.ws{border-collapse:collapse; user-select:none; position:relative;}
-  table.ws th{color:var(--muted); font-size:12px; width:34px; height:26px;}
-  table.ws td{width:34px; height:34px; text-align:center; font-weight:800; font-size:16px; border:1px solid var(--border); background:#fff; cursor:pointer; border-radius:4px; transition:.12s; position:relative;}
-  table.ws td:hover{background:#f2f6ff;}
-  table.ws td.sel{background:var(--yellow); transform:scale(1.1);}
+  .ws-layout{display:flex; flex-direction:column; align-items:center; gap:16px;}
+  .ws-grid-wrap{position:relative; user-select:none; touch-action:none; overflow:visible; width:100%; display:flex; justify-content:center;}
+  table.ws{border-collapse:collapse; user-select:none; position:relative; touch-action:none;}
+  table.ws th{color:var(--muted); font-size:12px; width:36px; height:28px; text-align:center;}
+  table.ws td{
+    width:36px; height:36px; text-align:center; font-weight:800; font-size:16px;
+    border:1px solid var(--border); background:#fff; cursor:pointer; border-radius:4px;
+    position:relative; touch-action:none;
+  }
+  table.ws td.sel{background:var(--yellow); transform:scale(1.08);}
   table.ws td.found{background:var(--green); color:#fff;}
-  .words-list{display:flex; flex-direction:column; gap:8px;}
-  .word-chip{border:1px solid var(--border); border-radius:20px; padding:6px 14px; font-weight:700; letter-spacing:1px; background:#fff; transition:.2s;}
+  .words-list{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; width:100%;}
+  .word-chip{border:1px solid var(--border); border-radius:20px; padding:6px 14px; font-weight:700; letter-spacing:1px; background:#fff;}
   .word-chip.done{background:#e9fbef; border-color:var(--green); color:#157a43; text-decoration:line-through;}
-  .controls{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
+  .controls{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center;}
   .nav-btn{
     background:var(--blue); color:#fff; border:none; border-radius:10px;
-    padding:10px 18px; font-size:15px; font-weight:700; cursor:pointer;
-    transition:.15s; font-family:inherit;
+    padding:14px 22px; font-size:15px; font-weight:700; cursor:pointer; min-height:48px;
   }
   .nav-btn:hover:not(:disabled){background:var(--blue-d);}
-  .nav-btn:disabled{opacity:.4; cursor:not-allowed;}
-  .result{text-align:center; padding:30px 10px;}
-  .result .stars{font-size:52px; margin:10px 0;}
-  .feedback{min-height:24px; font-weight:700; margin-top:10px;}
+  .nav-btn:disabled{opacity:.4;}
+  .feedback{min-height:24px; font-weight:700; margin-top:10px; font-size:16px; text-align:center;}
   .feedback.ok{color:var(--green);} .feedback.bad{color:var(--red);}
   .numrow{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;}
-  .numrow button{width:64px; height:56px; border-radius:10px; border:2px solid var(--border); background:#fff; font-size:20px; font-weight:700; cursor:pointer; transition:.15s;}
-  .numrow button:hover{border-color:var(--blue); transform:translateY(-2px);}
+  .numrow button{width:72px; height:60px; border-radius:10px; border:2px solid var(--border); background:#fff; font-size:22px; font-weight:700; cursor:pointer;}
   .numrow button.ok{background:var(--green); color:#fff; border-color:var(--green);}
   .numrow button.bad{background:var(--red); color:#fff; border-color:var(--red);}
   .letters{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;}
-  .letters button{width:46px; height:46px; border-radius:10px; border:2px solid var(--border); background:#fff; font-size:20px; font-weight:700; cursor:pointer; transition:.15s;}
-  .letters button:hover{border-color:var(--blue); transform:translateY(-2px);}
+  .letters button{width:52px; height:52px; border-radius:10px; border:2px solid var(--border); background:#fff; font-size:22px; font-weight:700; cursor:pointer;}
   .letters button.used{opacity:.25; pointer-events:none;}
-  .answer-line{font-size:24px; letter-spacing:8px; min-height:34px; color:var(--blue); font-weight:800;}
-  .streak{display:inline-block; background:var(--yellow); color:#7a5c00; border-radius:20px; padding:2px 10px; font-size:13px; font-weight:700; margin-left:8px;}
-  .motivation{font-size:15px; color:var(--purple); font-weight:700; margin-top:8px; min-height:20px;}
-  .hidden-word{font-size:26px; font-weight:800; color:var(--muted); letter-spacing:6px; text-align:center; padding:16px;
-    background:#f0f3fa; border-radius:14px; border:2px dashed var(--border);}
+  .answer-line{font-size:24px; letter-spacing:8px; min-height:34px; color:var(--blue); font-weight:800; text-align:center;}
+  .hidden-word{font-size:26px; font-weight:800; color:var(--muted); letter-spacing:6px; text-align:center; padding:16px; background:#f0f3fa; border-radius:14px; border:2px dashed var(--border);}
   .reveal{color:var(--blue); border-color:var(--blue); border-style:solid;}
   .laser-line{
-    position:absolute; height:3px; background:var(--blue); border-radius:2px;
-    pointer-events:none; z-index:10; transform-origin:left center;
+    position:absolute; height:4px; background:var(--blue); border-radius:2px;
+    pointer-events:none; z-index:100; transform-origin:left center;
   }
-  @media(max-width:600px){ .sentence{font-size:18px;} .sentence .pic{font-size:34px;} }
+  .motivation{font-size:15px; color:var(--purple); font-weight:700; margin-top:8px; text-align:center;}
+  @media(max-width:600px){
+    .sentence{font-size:18px; flex-direction:column; text-align:center;}
+    .topic-grid{grid-template-columns:1fr;}
+    table.ws td{width:30px; height:30px; font-size:13px;}
+    table.ws th{width:30px; height:22px; font-size:10px;}
+    .numrow button{width:60px; height:52px; font-size:18px;}
+    .letters button{width:46px; height:46px; font-size:18px;}
+    h1{font-size:22px;} h2{font-size:18px;}
+  }
 </style>
 </head>
 <body>
@@ -139,9 +136,6 @@
 <main id="app"></main>
 
 <script>
-/* ================================================================
-   ДАННЫЕ
-   ================================================================ */
 const DATA = {
   topics: [
     {
@@ -331,16 +325,16 @@ const DATA = {
       }]
     },
     {
-      id: "wordsearch", title: "Поиск слов", icon: "🔤", desc: "Проведи мышью от первой до последней буквы",
+      id: "wordsearch", title: "Поиск слов", icon: "🔤", desc: "Проведи пальцем от первой до последней буквы",
       exercises: [
         {
           type: "wordsearch", title: "Школьные слова",
-          instruction: "Нажми на первую букву слова и проведи до последней. Если слово верное — оно подсветится зелёным.",
+          instruction: "Нажми на первую букву и проведи пальцем до последней. Если слово верное — оно подсветится зелёным.",
           words: ["SCHOOL", "PENCIL", "RULER", "BOOK", "DESK", "BAG", "PEN", "DOOR", "WINDOW", "ENGLISH"]
         },
         {
           type: "wordsearch", title: "Животные",
-          instruction: "Найди всех животных. Нажми на первую букву и тяни до последней.",
+          instruction: "Найди всех животных. Нажми на первую букву и тяни палец до последней.",
           words: ["CAT", "DOG", "FISH", "BIRD", "HORSE", "MOUSE", "TIGER", "BEAR"]
         }
       ]
@@ -419,23 +413,12 @@ const DATA = {
 </script>
 
 <script>
-/* ==================== ДВИЖОК ==================== */
 const app = document.getElementById('app');
-const state = { topic:null, ex:null, itemIdx:0, score:0, streak:0, found:[], grid:null, placement:null, selCells:[], numCur:null, numIdx:0, spellCur:null, spellTyped:"", spellIdx:0, wsStart:null, wsEnd:null, wsDragActive:false };
+const state = { topic:null, ex:null, itemIdx:0, score:0, streak:0, found:[], grid:null, placement:null, selCells:[], numCur:null, numIdx:0, spellCur:null, spellTyped:"", spellIdx:0, wsStart:null, wsEnd:null };
 
-function norm(s){ return s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function cleanStr(s){ return String(s).replace(/[^a-zA-Zа-яА-ЯёЁ]/g, '').toUpperCase(); }
+function shuffle(arr){ const a = [...arr]; for (let i = a.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 
-/* ============ РАНДОМИЗАЦИЯ ============ */
-function shuffle(arr){
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-/* ============ ПРОГРЕСС ============ */
 function progressHTML(total, done, score, streak){
   const s = streak ? `<span class="streak">🔥 Серия: ${streak}</span>` : '';
   return `<div class="progress-wrap">
@@ -443,7 +426,6 @@ function progressHTML(total, done, score, streak){
     <div class="score">⭐ Баллы: ${score}${s}</div></div>`;
 }
 
-/* ==================== ГЛАВНЫЙ ЭКРАН ==================== */
 function showHome(){
   state.topic = null; state.ex = null;
   app.innerHTML = `
@@ -482,14 +464,10 @@ function openExercise(i, j){
   state.ex = { i, j };
   state.itemIdx = 0; state.score = 0; state.streak = 0; state.found = [];
   state.selCells = []; state.numIdx = 0; state.spellIdx = 0; state.spellTyped = "";
-  state.wsStart = null; state.wsEnd = null; state.wsDragActive = false;
+  state.wsStart = null; state.wsEnd = null;
   
-  if (e.type === 'choice' || e.type === 'truefalse') {
-    e._shuffledItems = shuffle(e.items);
-  }
-  if (e.type === 'spelling' || e.type === 'numbers') {
-    e._shuffledWords = shuffle(e.words || []);
-  }
+  if (e.type === 'choice' || e.type === 'truefalse') e._shuffledItems = shuffle(e.items);
+  if (e.type === 'spelling' || e.type === 'numbers') e._shuffledWords = shuffle(e.words || []);
   
   if (e.type === 'choice') renderChoice();
   else if (e.type === 'wordsearch'){ buildGrid(e); renderWordSearch(); }
@@ -498,7 +476,6 @@ function openExercise(i, j){
   else if (e.type === 'numbers') renderNumbers();
 }
 
-/* ==================== CHOICE ==================== */
 function renderChoice(){
   const e = DATA.topics[state.ex.i].exercises[state.ex.j];
   const items = e._shuffledItems || e.items;
@@ -539,33 +516,28 @@ function checkChoice(val, btnEl){
   const blank = document.getElementById('blank');
   const fb = document.getElementById('fb');
   const mot = document.getElementById('motiv');
-  const ok = norm(val) === norm(it.answer);
+  const ok = cleanStr(val) === cleanStr(it.answer);
   document.querySelectorAll('#opts .opt').forEach(b => {
-    if (norm(b.dataset.v) === norm(it.answer)) b.classList.add('ok');
+    if (cleanStr(b.dataset.v) === cleanStr(it.answer)) b.classList.add('ok');
     else if (btnEl && b === btnEl) b.classList.add('bad');
   });
   blank.textContent = val; blank.classList.add('filled', ok ? 'ok' : 'bad');
-  if (ok){
-    state.score++; state.streak++;
-    fb.textContent = '✅ Верно!'; fb.className = 'feedback ok';
-    mot.textContent = '🎉 Молодец!';
-  } else {
-    state.streak = 0;
-    fb.textContent = '❌ Неверно. Правильный ответ: ' + it.answer; fb.className = 'feedback bad';
-  }
+  if (ok){ state.score++; state.streak++; fb.textContent = '✅ Верно!'; fb.className = 'feedback ok'; mot.textContent = '🎉 Молодец!'; }
+  else { state.streak = 0; fb.textContent = '❌ Неверно. Правильный ответ: ' + it.answer; fb.className = 'feedback bad'; }
   document.querySelectorAll('#opts .opt').forEach(b => b.onclick = null);
   setTimeout(() => { state.itemIdx++; renderChoice(); }, 1800);
 }
 
-/* ==================== WORDSEARCH ==================== */
 const SIZE = 10;
 function buildGrid(e){
   const grid = Array.from({length:SIZE}, () => Array(SIZE).fill(''));
-  const dirs = [[1,0],[0,1],[1,1]]; const placed = {};
+  const dirs = [[1,0],[0,1],[1,1]]; 
+  const placed = {}; 
   const words = shuffle(e.words);
+  
   for (const word of words){
     let done = false;
-    for (let a = 0; a < 400 && !done; a++){
+    for (let a = 0; a < 1000 && !done; a++){
       const d = dirs[Math.floor(Math.random()*dirs.length)];
       const rev = Math.random() < 0.5;
       const w = rev ? word.split('').reverse().join('') : word;
@@ -580,16 +552,21 @@ function buildGrid(e){
         const cells = [];
         for (let k = 0; k < w.length; k++){
           const r = row + d[0]*k, c = col + d[1]*k;
-          grid[r][c] = w[k]; cells.push({row:r+1, col:c+1});
+          grid[r][c] = w[k]; 
+          cells.push({row:r+1, col:c+1});
         }
-        placed[word] = cells; done = true;
+        placed[word] = cells; 
+        done = true;
       }
     }
   }
+  
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++)
     if (!grid[r][c]) grid[r][c] = letters[Math.floor(Math.random()*26)];
-  state.grid = grid; state.placement = placed;
+    
+  state.grid = grid; 
+  state.placement = placed;
 }
 function cellId(c){ return c.row + '-' + c.col; }
 
@@ -610,70 +587,108 @@ function renderWordSearch(){
       ${progressHTML(total, state.found.length, state.found.length, 0)}
       <div class="ws-layout">
         <div class="ws-grid-wrap" id="wsWrap"><table class="ws" id="wsTable">${head}${rows}</table></div>
-        <div>
-          <div class="words-list">${e.words.map(w=>`<span class="word-chip" id="w-${w}">${w}</span>`).join('')}</div>
-          <div class="controls">
-            <button class="btn gray" id="clearSel">↩️ Сбросить</button>
-            <button class="btn" id="newGrid">🔄 Новое поле</button>
-          </div>
+        <div class="words-list">${e.words.map(w=>`<span class="word-chip" id="w-${w}">${w}</span>`).join('')}</div>
+        <div class="controls">
+          <button class="btn gray" id="clearSel">↩️ Сбросить</button>
+          <button class="btn" id="newGrid">🔄 Новое поле</button>
         </div>
       </div>
       <div class="feedback" id="fb"></div>
       <div class="motivation" id="motiv"></div>
     </div>`;
   
-  state.wsStart = null; state.wsEnd = null; state.wsDragActive = false;
+  state.wsStart = null; state.wsEnd = null;
   const wrap = document.getElementById('wsWrap');
   
-  // pointerdown — начинаем выделение
-  document.querySelectorAll('table.ws td').forEach(td => {
-    td.addEventListener('pointerdown', (ev) => {
-      ev.preventDefault();
-      if (state.wsDragActive) return;
-      state.wsDragActive = true;
-      state.wsStart = {row:+td.dataset.r, col:+td.dataset.c};
-      state.wsEnd = state.wsStart;
-      clearWSDrag();
-      drawWSDrag();
-    });
-    td.addEventListener('pointerenter', () => {
-      if (state.wsDragActive && state.wsStart){
-        const cell = {row:+td.dataset.r, col:+td.dataset.c};
-        if (state.wsEnd && state.wsEnd.row === cell.row && state.wsEnd.col === cell.col) return;
-        state.wsEnd = cell;
-        clearWSDrag();
-        drawWSDrag();
-      }
-    });
-  });
+  function getCellAt(x, y){
+    const el = document.elementFromPoint(x, y);
+    if (!el) return null;
+    const td = el.closest('td');
+    if (!td) return null;
+    return {row:+td.dataset.r, col:+td.dataset.c};
+  }
   
-  // pointerup в любом месте — завершение
-  const onUp = () => {
-    if (state.wsDragActive && state.wsStart && state.wsEnd){
-      const s = state.wsStart, e2 = state.wsEnd;
-      state.wsStart = null; state.wsEnd = null; state.wsDragActive = false;
-      finishWSDrag(s, e2);
-    } else {
-      state.wsDragActive = false;
-    }
-    document.removeEventListener('pointerup', onUp);
-  };
-  document.addEventListener('pointerup', onUp);
+  function start(cell){
+    if (!cell) return;
+    state.wsStart = cell;
+    state.wsEnd = cell;
+    clearWSDrag();
+    drawWSDrag();
+    document.getElementById('fb').textContent = '';
+  }
   
-  // pointermove на контейнере — обновляем линию, если курсор над клеткой
-  wrap.addEventListener('pointermove', (ev) => {
-    if (!state.wsDragActive || !state.wsStart) return;
-    const el = ev.target.closest('td');
-    if (!el) return;
-    const cell = {row:+el.dataset.r, col:+el.dataset.c};
+  function updateEnd(cell){
+    if (!cell || !state.wsStart) return;
     if (state.wsEnd && state.wsEnd.row === cell.row && state.wsEnd.col === cell.col) return;
     state.wsEnd = cell;
     clearWSDrag();
     drawWSDrag();
-  });
+  }
   
-  document.getElementById('clearSel').onclick = () => { state.wsStart = null; state.wsEnd = null; state.wsDragActive = false; clearWSDrag(); };
-  document.getElementById('newGrid').onclick = () => { buildGrid(e); state.found = []; state.wsStart = null; state.wsEnd = null; state.wsDragActive = false; renderWordSearch(); };
+  function finish(){
+    if (!state.wsStart || !state.wsEnd){
+      state.wsStart = null; state.wsEnd = null;
+      return;
+    }
+    const s = state.wsStart, e2 = state.wsEnd;
+    state.wsStart = null; state.wsEnd = null;
+    finishWSDrag(s, e2);
+  }
+  
+  // ТАЧ
+  wrap.addEventListener('touchstart', (ev) => {
+    const t = ev.touches[0]; if (!t) return;
+    const cell = getCellAt(t.clientX, t.clientY);
+    if (!cell) return;
+    ev.preventDefault();
+    start(cell);
+  }, {passive:false});
+  
+  wrap.addEventListener('touchmove', (ev) => {
+    if (!state.wsStart) return;
+    let best = null;
+    for (let i = 0; i < ev.touches.length; i++){
+      const ti = ev.touches[i];
+      const cell = getCellAt(ti.clientX, ti.clientY);
+      if (cell) { best = cell; break; }
+    }
+    if (!best && ev.touches[0]) {
+      const cell = getCellAt(ev.touches[0].clientX, ev.touches[0].clientY);
+      if (cell) best = cell;
+    }
+    if (best) { ev.preventDefault(); updateEnd(best); }
+  }, {passive:false});
+  
+  wrap.addEventListener('touchend', (ev) => {
+    ev.preventDefault();
+    if (state.wsStart && ev.changedTouches && ev.changedTouches[0]){
+      const t = ev.changedTouches[0];
+      const cell = getCellAt(t.clientX, t.clientY);
+      if (cell) updateEnd(cell);
+    }
+    finish();
+  }, {passive:false});
+  
+  wrap.addEventListener('touchcancel', (ev) => { ev.preventDefault(); finish(); }, {passive:false});
+  
+  // МЫШЬ
+  wrap.addEventListener('mousedown', (ev) => {
+    const cell = getCellAt(ev.clientX, ev.clientY);
+    if (!cell) return;
+    ev.preventDefault();
+    start(cell);
+  });
+  wrap.addEventListener('mousemove', (ev) => {
+    if (!state.wsStart) return;
+    const cell = getCellAt(ev.clientX, ev.clientY);
+    if (!cell) return;
+    ev.preventDefault();
+    updateEnd(cell);
+  });
+  document.addEventListener('mouseup', () => { finish(); });
+  
+  document.getElementById('clearSel').onclick = () => { state.wsStart = null; state.wsEnd = null; clearWSDrag(); };
+  document.getElementById('newGrid').onclick = () => { buildGrid(e); state.found = []; state.wsStart = null; state.wsEnd = null; renderWordSearch(); };
 }
 
 function drawWSDrag(){
@@ -687,6 +702,15 @@ function drawWSDrag(){
   if (!endEl) return;
   endEl.classList.add('sel');
   
+  const dr = Math.sign(state.wsEnd.row - state.wsStart.row);
+  const dc = Math.sign(state.wsEnd.col - state.wsStart.col);
+  const len = Math.max(Math.abs(state.wsEnd.row - state.wsStart.row), Math.abs(state.wsEnd.col - state.wsStart.col)) + 1;
+  for (let k = 0; k < len; k++){
+    const r = state.wsStart.row + dr*k, c = state.wsStart.col + dc*k;
+    const el = document.getElementById(cellId({row:r, col:c}));
+    if (el) el.classList.add('sel');
+  }
+  
   const wrap = document.getElementById('wsWrap');
   const wrapRect = wrap.getBoundingClientRect();
   const sRect = startEl.getBoundingClientRect();
@@ -697,16 +721,15 @@ function drawWSDrag(){
   const ex = eRect.left + eRect.width/2 - wrapRect.left;
   const ey = eRect.top + eRect.height/2 - wrapRect.top;
   
-  const dx = ex - sx;
-  const dy = ey - sy;
-  const len = Math.sqrt(dx*dx + dy*dy);
+  const dx = ex - sx; const dy = ey - sy;
+  const dist = Math.sqrt(dx*dx + dy*dy);
   const angle = Math.atan2(dy, dx) * 180 / Math.PI;
   
   const line = document.createElement('div');
   line.className = 'laser-line';
   line.style.left = sx + 'px';
   line.style.top = sy + 'px';
-  line.style.width = len + 'px';
+  line.style.width = dist + 'px';
   line.style.transform = 'rotate(' + angle + 'deg)';
   wrap.appendChild(line);
 }
@@ -741,39 +764,45 @@ function finishWSDrag(start, end){
     cells.push({row:r, col:c});
   }
   
+  const cleanWord = cleanStr(word);
+  const reversed = cleanWord.split('').reverse().join('');
   const e = DATA.topics[state.ex.i].exercises[state.ex.j];
-  const hit = e.words.find(w => !state.found.includes(w) && 
-    (norm(w) === norm(word) || norm(w) === norm(word.split('').reverse().join(''))));
+  
+  const hit = e.words.find(w => {
+    const wClean = cleanStr(w);
+    return (wClean === cleanWord || wClean === reversed);
+  });
   
   if (hit){
-    state.found.push(hit);
+    if (!state.found.includes(hit)) {
+      state.found.push(hit);
+      document.getElementById('w-' + hit).classList.add('done');
+    }
     cells.forEach(c => document.getElementById(cellId(c)).classList.add('found'));
-    document.getElementById('w-' + hit).classList.add('done');
+    
+    // ВОТ ЗДЕСЬ МЫ ОЧИЩАЕМ СТАРЫЕ ОШИБКИ
     fb.textContent = '✅ Верно! Найдено слово: ' + hit;
     fb.className = 'feedback ok';
     mot.textContent = '🎉 Молодец!';
+    
     const bar = document.querySelector('.progress > div');
     if (bar) bar.style.width = Math.round(state.found.length / e.words.length * 100) + '%';
     document.querySelector('.score').textContent = '⭐ Баллы: ' + state.found.length;
   } else {
-    fb.textContent = '❌ Неверно! Такого слова нет в списке.';
+    fb.textContent = `❌ Неверно! Выделено: ${cleanWord}. Такого слова нет.`;
     fb.className = 'feedback bad';
   }
   clearWSDrag();
   if (state.found.length === e.words.length) setTimeout(() => renderResult(e.words.length), 1000);
 }
 
-/* ==================== TRUE / FALSE ==================== */
 function renderTF(){
   const e = DATA.topics[state.ex.i].exercises[state.ex.j];
   const items = e._shuffledItems || e.items;
   const total = items.length;
   if (state.itemIdx >= total){ renderResult(total); return; }
   const it = items[state.itemIdx];
-  const btns = shuffle([
-    {v:'true', label:'✅ Правда'},
-    {v:'false', label:'❌ Ложь'}
-  ]);
+  const btns = shuffle([{v:'true', label:'✅ Правда'}, {v:'false', label:'❌ Ложь'}]);
   app.innerHTML = `
     <div class="card">
       <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
@@ -783,13 +812,8 @@ function renderTF(){
       <h2>${e.title}</h2>
       <p class="sub">${e.instruction}</p>
       ${progressHTML(total, state.itemIdx, state.score, state.streak)}
-      <div class="sentence">
-        <span class="pic">${it.pic || '❓'}</span>
-        <span class="text">${it.s}</span>
-      </div>
-      <div class="options" id="opts">
-        ${btns.map(b=>`<button class="opt" data-v="${b.v}">${b.label}</button>`).join('')}
-      </div>
+      <div class="sentence"><span class="pic">${it.pic || '❓'}</span><span class="text">${it.s}</span></div>
+      <div class="options" id="opts">${btns.map(b=>`<button class="opt" data-v="${b.v}">${b.label}</button>`).join('')}</div>
       <div class="feedback" id="fb"></div>
       <div class="motivation" id="motiv"></div>
     </div>`;
@@ -803,20 +827,11 @@ function checkTF(val, btn){
   const fb = document.getElementById('fb'); const mot = document.getElementById('motiv');
   const ok = val === it.a;
   document.querySelectorAll('#opts .opt').forEach(b => b.onclick = null);
-  if (ok){
-    if (btn) btn.classList.add('ok');
-    state.score++; state.streak++;
-    fb.textContent = '✅ Верно!'; fb.className = 'feedback ok';
-    mot.textContent = '🎉 Молодец!';
-  } else {
-    if (btn) btn.classList.add('bad');
-    state.streak = 0;
-    fb.textContent = '❌ Неверно. Правильный ответ: ' + (it.a ? 'правда' : 'ложь'); fb.className = 'feedback bad';
-  }
+  if (ok){ if (btn) btn.classList.add('ok'); state.score++; state.streak++; fb.textContent = '✅ Верно!'; fb.className = 'feedback ok'; mot.textContent = '🎉 Молодец!'; }
+  else { if (btn) btn.classList.add('bad'); state.streak = 0; fb.textContent = '❌ Неверно. Правильный ответ: ' + (it.a ? 'правда' : 'ложь'); fb.className = 'feedback bad'; }
   setTimeout(() => { state.itemIdx++; renderTF(); }, 1700);
 }
 
-/* ==================== SPELLING ==================== */
 function renderSpelling(){
   const e = DATA.topics[state.ex.i].exercises[state.ex.j];
   const words = e._shuffledWords || e.words;
@@ -835,9 +850,7 @@ function renderSpelling(){
       <h2>🔤 ${e.title}</h2>
       <p class="sub">${e.instruction}</p>
       ${progressHTML(total, state.spellIdx, state.score, state.streak)}
-      <div class="sentence" style="text-align:center">
-        <div class="answer-line" id="spellAnswer" style="margin-top:14px"></div>
-      </div>
+      <div class="sentence" style="text-align:center"><div class="answer-line" id="spellAnswer"></div></div>
       <div class="letters" id="letters">${letters.map(ch=>`<button data-ch="${ch}">${ch}</button>`).join('')}</div>
       <div class="feedback" id="fb"></div>
       <div class="motivation" id="motiv"></div>
@@ -853,19 +866,12 @@ function addSpellLetter(ch){
   document.getElementById('spellAnswer').textContent = state.spellTyped;
   if (state.spellTyped.length === word.length){
     const fb = document.getElementById('fb'); const mot = document.getElementById('motiv');
-    if (state.spellTyped === word){
-      state.score++; state.streak++;
-      fb.textContent = '✅ Правильно!'; fb.className = 'feedback ok';
-      mot.textContent = '🎉 Молодец!';
-    } else {
-      state.streak = 0;
-      fb.textContent = '❌ Неверно. Слово: ' + word; fb.className = 'feedback bad';
-    }
+    if (state.spellTyped === word){ state.score++; state.streak++; fb.textContent = '✅ Правильно!'; fb.className = 'feedback ok'; mot.textContent = '🎉 Молодец!'; }
+    else { state.streak = 0; fb.textContent = '❌ Неверно. Слово: ' + word; fb.className = 'feedback bad'; }
     setTimeout(() => { state.spellIdx++; renderSpelling(); }, 1900);
   }
 }
 
-/* ==================== NUMBERS 1–100 ==================== */
 const num1_19 = ["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
 const tensWords = ["twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
 function numberToWords(n){
@@ -893,9 +899,7 @@ function renderNumbers(){
       <h2>🔢 ${e.title}</h2>
       <p class="sub">${e.instruction}</p>
       ${progressHTML(total, state.numIdx, state.score, state.streak)}
-      <div class="sentence" style="text-align:center">
-        <div class="hidden-word" id="numHidden" style="margin-top:14px">? ? ?</div>
-      </div>
+      <div class="sentence" style="text-align:center"><div class="hidden-word" id="numHidden">? ? ?</div></div>
       <div class="numrow" id="numOpts">${shuffledOpts.map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div>
       <div class="feedback" id="fb"></div>
       <div class="motivation" id="motiv"></div>
@@ -908,20 +912,11 @@ function checkNumber(n, btn){
   const hidden = document.getElementById('numHidden');
   document.querySelectorAll('#numOpts button').forEach(b => b.disabled = true);
   hidden.textContent = numberToWords(state.numCur); hidden.classList.add('reveal');
-  if (n === state.numCur){
-    if (btn) btn.classList.add('ok');
-    state.score++; state.streak++;
-    fb.textContent = '✅ Верно!'; fb.className = 'feedback ok';
-    mot.textContent = '🎉 Молодец!';
-  } else {
-    if (btn) btn.classList.add('bad');
-    state.streak = 0;
-    fb.textContent = '❌ Неверно. Это ' + state.numCur; fb.className = 'feedback bad';
-  }
+  if (n === state.numCur){ if (btn) btn.classList.add('ok'); state.score++; state.streak++; fb.textContent = '✅ Верно!'; fb.className = 'feedback ok'; mot.textContent = '🎉 Молодец!'; }
+  else { if (btn) btn.classList.add('bad'); state.streak = 0; fb.textContent = '❌ Неверно. Это ' + state.numCur; fb.className = 'feedback bad'; }
   setTimeout(() => { state.numIdx++; renderNumbers(); }, 1800);
 }
 
-/* ==================== RESULT ==================== */
 function renderResult(total){
   const pct = total ? state.score / total : 0;
   const stars = pct >= 0.99 ? '⭐⭐⭐' : pct >= 0.7 ? '⭐⭐' : pct >= 0.4 ? '⭐' : '💪';
